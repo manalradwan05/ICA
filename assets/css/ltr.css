@@ -1,0 +1,75 @@
+/* =========================================================================
+   ICA - LTR OVERRIDES (English pages under /en/ only)
+   The shared stylesheets are written for the Arabic right-to-left layout.
+   This file mirrors the direction-dependent rules. Load it after them.
+   When you add a left/right rule to a shared stylesheet, mirror it here.
+   ========================================================================= */
+
+/* ── base.css ───────────────────────────────────────────────────────── */
+body { direction: ltr; }
+.skip-link { right: auto; left: 0; border-radius: 0 0 0 var(--radius-sm); }
+
+/* ── components.css ─────────────────────────────────────────────────── */
+.menu-toggle span { right: auto; left: 11px; }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+.footer-links a:hover { transform: translateX(3px); }
+
+/* ── animations.css ─────────────────────────────────────────────────── */
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.reveal-right { transform: translateX(32px); }
+.reveal-left  { transform: translateX(-32px); }
+
+/* ── pages.css ──────────────────────────────────────────────────────── */
+.home-hero-bg-text { right: auto; left: -40px; }
+.news-btn { padding: 14px 22px 14px 28px; }
+.value-card::before { transform-origin: left; }
+.testimonial-card::before { left: auto; right: 24px; }
+.program-card-img-afaq {
+  background:
+    radial-gradient(ellipse at top left, rgba(201, 168, 76, 0.45) 0%, transparent 65%),
+    linear-gradient(135deg, var(--ink) 0%, var(--ink-mid) 100%);
+}
+.program-card-img-azar {
+  background:
+    radial-gradient(ellipse at top left, rgba(15, 110, 86, 0.45) 0%, transparent 65%),
+    linear-gradient(135deg, var(--ink) 0%, var(--ink-mid) 100%);
+}
+.lab-card-img::before { background: radial-gradient(ellipse at top left, rgba(201, 168, 76, 0.30) 0%, transparent 65%); }
+.program-card:hover .program-card-cta { transform: translateX(4px); }
+.lab-card-num { right: auto; left: 16px; }
+.consultation-info::before { right: auto; left: -50px; }
+
+/* ── conference.css ─────────────────────────────────────────────────── */
+.wk-card::before { transform-origin: left; }
+.price-card.featured::before {
+  content: 'Most Popular';
+  left: auto;
+  right: -36px;
+  transform: rotate(45deg);
+}
+
+/* ── landing.css ────────────────────────────────────────────────────── */
+.landing-stats-section::before { left: auto; right: 0; }
+.landing-stats-section::after  { right: auto; left: 0; }
+.stat-card::before { transform-origin: left; }
+.stat-number .stat-suffix { margin-right: 0; margin-left: 4px; }
+.pillar-card .pillar-num { left: auto; right: 24px; }
+.phases-list::before { right: auto; left: 32px; }
+.phase-content:hover { transform: translateX(4px); }
+.landing-cta-section::before { right: auto; left: -100px; }
+.landing-cta-section::after  { left: auto; right: -100px; }
+@media (max-width: 640px) {
+  .phases-list::before { right: auto; left: 22px; }
+}
+
+/* ── English text runs longer than the Arabic ───────────────────────── */
+@media (max-width: 640px) {
+  .btn { white-space: normal; text-align: center; line-height: 1.35; }
+}

@@ -24,6 +24,30 @@
     return './';
   }
 
+  /* The English pages live in a mirror of the site under /en/. For them the
+     base path above is the /en/ folder, so they load en/partials/. */
+  const isEnglish = document.documentElement.lang === 'en';
+
+  /* ─────────────────────────────────────────────────────────────────────
+     AR / EN switch: point each option at the same page in that language.
+     ─────────────────────────────────────────────────────────────────── */
+  function initLangSwitch() {
+    const root = new URL(basePath(), window.location.href);
+    const page = window.location.pathname.slice(root.pathname.length);
+    document.querySelectorAll('.lang-switch [data-lang]').forEach(a => {
+      const lang = a.getAttribute('data-lang');
+      const current = (lang === 'en') === isEnglish;
+      const url = current
+        ? new URL(window.location.href)
+        : new URL((lang === 'en' ? 'en/' : '../') + page, root);
+      url.search = window.location.search;
+      url.hash = window.location.hash;
+      a.href = url.href;
+      if (current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
   /* ─────────────────────────────────────────────────────────────────────
      Inject a partial (navbar / footer) into a container.
      Uses URL constructor (not string concat) so it works on every host.
@@ -83,38 +107,47 @@
      ─────────────────────────────────────────────────────────────────── */
   function injectFallback(target, partialName) {
     const bp = basePath();
+    const text = isEnglish ? {
+      menu: 'Main menu', openMenu: 'Open menu', brand: 'Intelligent Career Academy', brandSub: '',
+      home: 'Home', cta: 'Consultation', rights: 'Intelligent Career Academy. All rights reserved.',
+      links: ['Courses', 'Conferences', 'Designs', 'Labs', 'Competitions', 'About Us']
+    } : {
+      menu: 'القائمة الرئيسية', openMenu: 'فتح القائمة', brand: 'أكاديمية المهن الذكية', brandSub: 'Intelligent Career Academy',
+      home: 'الرئيسية', cta: 'طلب استشارة', rights: 'أكاديمية المهن الذكية. جميع الحقوق محفوظة.',
+      links: ['الدورات', 'المؤتمرات', 'التصاميم', 'المختبرات', 'المسابقات', 'من نحن']
+    };
     if (partialName === 'navbar.html') {
+      const ids = ['courses', 'conferences', 'designs', 'labs', 'competitions', 'about'];
+      const link = (id, i, cls) => `<a ${cls} href="${bp}pages/${id}.html" data-page="${id}">${text.links[i]}</a>`;
+      const cta = `<a class="nav-cta" href="${bp}pages/consultation.html" data-page="consultation">${text.cta}</a>`;
+      const sub = text.brandSub ? `<span class="nav-brand-en">${text.brandSub}</span>` : '';
       target.innerHTML = `
-        <nav class="navbar" aria-label="القائمة الرئيسية">
+        <nav class="navbar" aria-label="${text.menu}">
           <a class="nav-brand" href="${bp}index.html" data-page="home">
-            <img class="nav-logo-img" src="${bp}assets/img/logo-nav@1x.png" srcset="${bp}assets/img/logo-nav@1x.png 1x, ${bp}assets/img/logo-nav@2x.png 2x" alt="ICA" width="72" height="48" decoding="async">
+            <img class="nav-logo-img" src="${bp}${isEnglish ? '../' : ''}assets/img/logo-nav@1x.png" alt="ICA" width="72" height="48" decoding="async">
             <span class="nav-brand-text">
-              <span class="nav-brand-name">أكاديمية المهن الذكية</span>
-              <span class="nav-brand-en">Intelligent Career Academy</span>
+              <span class="nav-brand-name">${text.brand}</span>
+              ${sub}
             </span>
           </a>
           <ul class="nav-links">
-            <li><a href="${bp}pages/courses.html"      data-page="courses">الدورات</a></li>
-            <li><a href="${bp}pages/conferences.html"  data-page="conferences">المؤتمرات</a></li>
-            <li><a href="${bp}pages/designs.html"      data-page="designs">التصاميم</a></li>
-            <li><a href="${bp}pages/labs.html"         data-page="labs">المختبرات</a></li>
-            <li><a href="${bp}pages/competitions.html" data-page="competitions">المسابقات</a></li>
-            <li><a href="${bp}pages/about.html"        data-page="about">من نحن</a></li>
+            ${ids.map((id, i) => '<li>' + link(id, i, '') + '</li>').join('')}
           </ul>
-          <a class="nav-cta" href="${bp}pages/consultation.html" data-page="consultation">طلب استشارة</a>
-          <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
+          <div class="nav-actions">
+            ${cta}
+            <div class="lang-switch" role="group" aria-label="Language">
+              <a data-lang="ar" lang="ar" href="#">AR</a>
+              <a data-lang="en" lang="en" href="#">EN</a>
+            </div>
+            <button class="menu-toggle" aria-label="${text.openMenu}" aria-expanded="false">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </nav>
         <div class="mobile-menu" aria-hidden="true">
-          <a href="${bp}index.html"                              data-page="home">الرئيسية</a>
-          <a href="${bp}pages/courses.html"                      data-page="courses">الدورات</a>
-          <a href="${bp}pages/conferences.html"                  data-page="conferences">المؤتمرات</a>
-          <a href="${bp}pages/designs.html"                      data-page="designs">التصاميم</a>
-          <a href="${bp}pages/labs.html"                         data-page="labs">المختبرات</a>
-          <a href="${bp}pages/competitions.html"                 data-page="competitions">المسابقات</a>
-          <a href="${bp}pages/about.html"                        data-page="about">من نحن</a>
-          <a class="nav-cta" href="${bp}pages/consultation.html" data-page="consultation">طلب استشارة</a>
+          <a href="${bp}index.html" data-page="home">${text.home}</a>
+          ${ids.map((id, i) => link(id, i, '')).join('')}
+          ${cta}
         </div>
       `;
     } else if (partialName === 'footer.html') {
@@ -122,7 +155,7 @@
         <footer class="footer" role="contentinfo">
           <div class="footer-inner">
             <div class="footer-bottom" style="border-top:none;padding-top:0;justify-content:center;">
-              <span>© ${new Date().getFullYear()} أكاديمية المهن الذكية. جميع الحقوق محفوظة.</span>
+              <span>© ${new Date().getFullYear()} ${text.rights}</span>
             </div>
           </div>
         </footer>
@@ -231,7 +264,15 @@
     const params = new URLSearchParams(window.location.search);
     const from = params.get('from');
     if (!from) return;
-    const labelMap = {
+    const labelMap = isEnglish ? {
+      courses: 'Courses',
+      conferences: 'Conferences',
+      labs: 'Labs',
+      designs: 'Designs',
+      competitions: 'Competitions',
+      afaq: 'Afaq Program',
+      azar: 'Azar Program'
+    } : {
       courses: 'الدورات',
       conferences: 'المؤتمرات',
       labs: 'المختبرات',
@@ -253,6 +294,7 @@
       injectPartial('[data-include="navbar"]', 'navbar.html'),
       injectPartial('[data-include="footer"]', 'footer.html')
     ]);
+    initLangSwitch();
     initMobileMenu();
     initNavbarScroll();
     markActiveNavLink();
@@ -262,6 +304,8 @@
     // Tell other scripts that partials are loaded
     document.dispatchEvent(new CustomEvent('ica:ready'));
   }
+
+  window.addEventListener('hashchange', initLangSwitch);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

@@ -7,6 +7,9 @@
 (function () {
   'use strict';
 
+  // The English pages are left-to-right; everything direction-dependent flips.
+  const isRtl = document.documentElement.dir !== 'ltr';
+
   function initCarousel(root) {
     const track = root.querySelector('.carousel-track');
     const slides = root.querySelectorAll('.carousel-slide');
@@ -23,7 +26,7 @@
       for (let i = 0; i < total; i++) {
         const dot = document.createElement('button');
         dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', 'الشريحة ' + (i + 1));
+        dot.setAttribute('aria-label', (isRtl ? 'الشريحة ' : 'Slide ') + (i + 1));
         dot.addEventListener('click', () => goTo(i));
         dotsContainer.appendChild(dot);
       }
@@ -35,7 +38,7 @@
       // Using transform: translateX with positive values in an RTL container behaves
       // visually the same as negative values in LTR for this layout. We use negative
       // here because flex direction stays LTR inside the track.
-      track.style.transform = 'translateX(' + (current * 100) + '%)';
+      track.style.transform = 'translateX(' + (current * (isRtl ? 100 : -100)) + '%)';
       const dots = dotsContainer ? dotsContainer.querySelectorAll('.carousel-dot') : [];
       dots.forEach((d, i) => d.classList.toggle('active', i === current));
     }
@@ -56,8 +59,9 @@
     // Keyboard
     root.tabIndex = 0;
     root.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { prev(); start(); }   // RTL: right key = previous
-      if (e.key === 'ArrowLeft')  { next(); start(); }
+      // RTL: the right key means previous; LTR: it means next.
+      if (e.key === (isRtl ? 'ArrowRight' : 'ArrowLeft')) { prev(); start(); }
+      if (e.key === (isRtl ? 'ArrowLeft' : 'ArrowRight')) { next(); start(); }
     });
 
     // Touch

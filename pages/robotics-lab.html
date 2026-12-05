@@ -492,6 +492,15 @@ section { padding: clamp(64px,9vw,112px) 0; }
   .hero-cta-row { flex-direction: column; align-items: center; }
   .btn { width: 100%; max-width: 320px; justify-content: center; }
 }
+/* components.css styles .nav-logo as a 42px square mark; here it is badge + name. */
+.site-nav .nav-logo { width: auto; height: auto; background: none; box-shadow: none; }
+@media (max-width: 640px) {
+  .nav-inner { padding: 0 14px; }
+  .nav-logo { font-size: 13px; line-height: 1.35; gap: 8px; min-width: 0; }
+  .nav-logo-badge { flex-shrink: 0; }
+  .site-nav .nav-inner .lang-switch { margin-inline: auto 8px; }
+  .nav-back { padding: 7px 12px; font-size: 13px; flex-shrink: 0; }
+}
 </style>
 </head>
 <body>
@@ -505,6 +514,13 @@ section { padding: clamp(64px,9vw,112px) 0; }
       <span class="nav-logo-badge" aria-hidden="true">ICA</span>
       أكاديمية المهن الذكية
     </a>
+    <!-- lang-switch -->
+    <style>.nav-inner .lang-switch { margin-inline: auto 12px; }</style>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a data-lang="ar" lang="ar" hreflang="ar" href="robotics-lab.html" aria-label="العربية" aria-current="true">AR</a>
+      <a data-lang="en" lang="en" hreflang="en" href="../en/pages/robotics-lab.html" aria-label="English">EN</a>
+    </div>
+    <!-- /lang-switch -->
     <a href="labs.html" class="nav-back" aria-label="العودة إلى صفحة المختبرات">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       المختبرات

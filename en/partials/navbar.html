@@ -1,0 +1,58 @@
+<!-- ====================================================================
+     NAVBAR PARTIAL
+     - Loaded into every page via main.js.
+     - href values are written WITHOUT a leading slash so the JS path
+       resolver can prepend the correct base path on inner pages.
+     - data-page attributes are read by main.js to mark the active link.
+     ==================================================================== -->
+
+<nav class="navbar" aria-label="Main menu">
+  <a class="nav-brand" href="index.html" data-page="home" aria-label="Go to the home page">
+    <img
+      class="nav-logo-img"
+      src="../assets/img/logo-nav@1x.png"
+      srcset="../assets/img/logo-nav@1x.png 1x, ../assets/img/logo-nav@2x.png 2x"
+      alt="ICA"
+      width="72" height="48"
+      decoding="async">
+    <span class="nav-brand-text">
+      <span class="nav-brand-name">Intelligent Career Academy</span>
+    </span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="pages/courses.html"       data-page="courses">Courses</a></li>
+    <li><a href="pages/conferences.html"   data-page="conferences">Conferences</a></li>
+    <li><a href="pages/designs.html"       data-page="designs">Designs</a></li>
+    <li><a href="pages/labs.html"          data-page="labs">Labs</a></li>
+    <li><a href="pages/competitions.html"  data-page="competitions">Competitions</a></li>
+    <li><a href="pages/about.html"         data-page="about">About Us</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a class="nav-cta" href="pages/consultation.html" data-page="consultation">Consultation</a>
+
+    <!-- lang-switch -->
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a data-lang="ar" lang="ar" hreflang="ar" href="#" aria-label="العربية">AR</a>
+      <a data-lang="en" lang="en" hreflang="en" href="#" aria-label="English" aria-current="true">EN</a>
+    </div>
+    <!-- /lang-switch -->
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu" aria-hidden="true">
+  <a href="index.html"                                data-page="home">Home</a>
+  <a href="pages/courses.html"                        data-page="courses">Courses</a>
+  <a href="pages/conferences.html"                    data-page="conferences">Conferences</a>
+  <a href="pages/designs.html"                        data-page="designs">Designs</a>
+  <a href="pages/labs.html"                           data-page="labs">Labs</a>
+  <a href="pages/competitions.html"                   data-page="competitions">Competitions</a>
+  <a href="pages/about.html"                          data-page="about">About Us</a>
+  <a class="nav-cta" href="pages/consultation.html"   data-page="consultation">Consultation</a>
+</div>

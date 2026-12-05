@@ -6,6 +6,8 @@
 (function () {
   'use strict';
 
+  const numberLocale = document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG';
+
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ─────────────────────────────────────────────────────────────────────
@@ -44,7 +46,7 @@
       els.forEach(el => {
         const suffix = el.querySelector('.stat-suffix');
         const target = parseInt(el.getAttribute('data-count'), 10);
-        el.textContent = target.toLocaleString('ar-EG');
+        el.textContent = target.toLocaleString(numberLocale);
         if (suffix) el.appendChild(suffix);
       });
       return;
@@ -63,9 +65,9 @@
         // ease-out cubic
         const eased = 1 - Math.pow(1 - progress, 3);
         const value = Math.floor(eased * target);
-        el.innerHTML = value.toLocaleString('ar-EG') + suffixHTML;
+        el.innerHTML = value.toLocaleString(numberLocale) + suffixHTML;
         if (progress < 1) requestAnimationFrame(step);
-        else el.innerHTML = target.toLocaleString('ar-EG') + suffixHTML;
+        else el.innerHTML = target.toLocaleString(numberLocale) + suffixHTML;
       };
       requestAnimationFrame(step);
     };

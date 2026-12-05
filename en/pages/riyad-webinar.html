@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A free introductory webinar on the Riyad for Students program - academic excellence with artificial intelligence">
+  <title>Riyad for Students Webinar - Intelligent Career Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      direction: ltr;
+      background: linear-gradient(135deg, #f5f1e8 0%, #fefdfb 100%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(22, 101, 89, 0.1);
+      background: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-section img {
+      height: 48px;
+      width: auto;
+    }
+
+    .logo-text h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #165659;
+      line-height: 1;
+    }
+
+    .logo-text p {
+      font-size: 12px;
+      color: #999;
+      letter-spacing: 1px;
+    }
+
+    .visit-btn {
+      text-decoration: none;
+      color: #165659;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 16px;
+      border: 2px solid #165659;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .visit-btn:hover {
+      background: #165659;
+      color: white;
+    }
+
+    /* Main Content */
+    main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+    }
+
+    .hero-section {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffd966;
+      color: #165659;
+      padding: 12px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .hero-logo {
+      height: 140px;
+      width: auto;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: 64px;
+      font-weight: 700;
+      color: #165659;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+
+    .description {
+      font-size: 18px;
+      color: #666;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Learn Section */
+    .learn-section {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 15px rgba(22, 101, 89, 0.08);
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .learn-section h3 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #165659;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .learn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .learn-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .learn-dot {
+      width: 10px;
+      height: 10px;
+      background: #ffd966;
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .learn-content h4 {
+      font-size: 16px;
+      color: #1a1a1a;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .learn-content p {
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* Event Details */
+    .event-details {
+      background: #165659;
+      border-radius: 16px;
+      padding: 40px;
+      color: white;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 15px rgba(22, 101, 89, 0.15);
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .event-details h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .event-item {
+      border-left: 2px solid rgba(255, 217, 102, 0.3);
+    }
+
+    .event-item:last-child {
+      border-left: none;
+    }
+
+    .event-label {
+      font-size: 14px;
+      color: #ffd966;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .event-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .event-detail {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    /* CTA Buttons */
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: #ffd966;
+      color: #165659;
+      padding: 18px 48px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 217, 102, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 217, 102, 0.4);
+    }
+
+    .cta-note {
+      font-size: 14px;
+      color: #999;
+    }
+
+    /* Why Attend */
+    .why-attend {
+      background: rgba(255, 217, 102, 0.1);
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 40px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .why-attend h3 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #165659;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .why-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 12px;
+    }
+
+    .why-item::before {
+      content: "✓";
+      color: #ffd966;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .why-item span {
+      color: #1a1a1a;
+      font-size: 15px;
+    }
+
+    /* Program Section */
+    .program-section {
+      background: linear-gradient(135deg, #165659 0%, #1a4a4a 100%);
+      border-radius: 16px;
+      padding: 40px;
+      color: white;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 15px rgba(22, 101, 89, 0.2);
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .program-section h3 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .program-description {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      text-align: center;
+      color: #e8e8e8;
+    }
+
+    .program-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .stat {
+      background: rgba(255, 217, 102, 0.15);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffd966;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .program-highlights {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .program-highlights h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #ffd966;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .program-btn {
+      display: inline-block;
+      width: 100%;
+      background: #ffd966;
+      color: #165659;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .program-btn:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background: #165659;
+      color: white;
+      padding: 40px;
+      text-align: center;
+      border-top: 3px solid #ffd966;
+    }
+
+    footer img {
+      height: 48px;
+      width: auto;
+      margin-bottom: 24px;
+    }
+
+    .footer-link {
+      color: #ffd966;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin: 24px 0;
+      transition: all 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: white;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: #ccc;
+      margin-bottom: 16px;
+    }
+
+    .footer-copyright {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .event-grid,
+      .program-stats,
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .event-item {
+        border-left: none;
+      }
+
+      .learn-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 40px 20px;
+      }
+
+      .learn-section,
+      .event-details,
+      .program-section,
+      .why-attend {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo-section">
+      <img src="../images/logo.png" alt="Intelligent Career Academy logo">
+      <div class="logo-text">
+        <h1>Intelligent Career Academy</h1>
+      </div>
+    </div>
+    <!-- lang-switch -->
+    <style>
+      .lang-switch { display: inline-flex; direction: ltr; gap: 2px; padding: 3px; margin-inline: auto 14px; border: 1px solid rgba(22, 101, 89, 0.25); border-radius: 100px; }
+      .lang-switch a { font: 700 12px/1 'Cairo', sans-serif; padding: 7px 10px; border-radius: 100px; color: #165659; text-decoration: none; }
+      .lang-switch a[aria-current="true"] { background: #165659; color: #fff; }
+      @media (max-width: 768px) { .lang-switch { margin-inline: 0; } }
+    </style>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a data-lang="ar" lang="ar" hreflang="ar" href="../../pages/riyad-webinar.html" aria-label="العربية">AR</a>
+      <a data-lang="en" lang="en" hreflang="en" href="riyad-webinar.html" aria-label="English" aria-current="true">EN</a>
+    </div>
+    <!-- /lang-switch -->
+    <a href="/" class="visit-btn">Visit the Website</a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <img src="../images/logo.png" alt="Logo" class="hero-logo">
+      <span class="badge">Free introductory webinar</span>
+      <h1>Riyad for Students</h1>
+      <h2>Academic Excellence with Artificial Intelligence</h2>
+      <p class="description">
+        Turn your studies from exhausting traditional memorization into a smart, enjoyable and interactive learning experience that builds your academic and creative skills for a stronger future.
+      </p>
+    </section>
+
+    <!-- What You Will Learn -->
+    <section class="learn-section">
+      <h3>What will you learn in this webinar?</h3>
+      <div class="learn-grid">
+        <div class="learn-item">
+          <div class="learn-dot"></div>
+          <div class="learn-content">
+            <h4>AI Fundamentals</h4>
+            <p>Understanding how to use AI tools safely and effectively in your studies</p>
+          </div>
+        </div>
+        <div class="learn-item">
+          <div class="learn-dot"></div>
+          <div class="learn-content">
+            <h4>Smart study planning</h4>
+            <p>Organizing time and revision professionally and building smart study schedules</p>
+          </div>
+        </div>
+        <div class="learn-item">
+          <div class="learn-dot"></div>
+          <div class="learn-content">
+            <h4>Summarizing and deep understanding</h4>
+            <p>Turning lessons into flashcards and mind maps efficiently</p>
+          </div>
+        </div>
+        <div class="learn-item">
+          <div class="learn-dot"></div>
+          <div class="learn-content">
+            <h4>Interactive presentations</h4>
+            <p>Designing impressive presentations for projects and research</p>
+          </div>
+        </div>
+        <div class="learn-item">
+          <div class="learn-dot"></div>
+          <div class="learn-content">
+            <h4>Visual content creation</h4>
+            <p>Generating educational images and creating creative educational videos</p>
+          </div>
+        </div>
+        <div class="learn-item">
+          <div class="learn-dot"></div>
+          <div class="learn-content">
+            <h4>Language and smart expression</h4>
+            <p>Improving writing, language correction and professional expression skills</p>
+          </div>
+        </div>
+        <div class="learn-item">
+          <div class="learn-dot"></div>
+          <div class="learn-content">
+            <h4>An introduction to the full Riyad program</h4>
+            <p>Explore a 40-training-hour program with 20 interactive sessions and 10 comprehensive modules</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Details -->
+    <section class="event-details">
+      <h3>Webinar Details</h3>
+      <div class="event-grid">
+        <div class="event-item">
+          <p class="event-label">Date</p>
+          <p class="event-value">July 6, 2026</p>
+          <p class="event-detail">Monday</p>
+        </div>
+        <div class="event-item">
+          <p class="event-label">Time</p>
+          <p class="event-value">7:00 - 9:00 PM</p>
+          <p class="event-detail">Amman time - Jordan</p>
+        </div>
+        <div class="event-item">
+          <p class="event-label">Format</p>
+          <p class="event-value">Online</p>
+          <p class="event-detail">Live online broadcast</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Buttons -->
+    <section class="cta-section">
+      <a href="https://forms.gle/bB3DGyVmrGUhXjpj9" target="_blank" class="cta-button">
+        Register Now for Free
+      </a>
+      <p class="cta-note">Limited seats • Hurry and reserve your place</p>
+    </section>
+
+    <!-- Why Attend -->
+    <section class="why-attend">
+      <h3>Why attend this webinar?</h3>
+      <ul class="why-grid">
+        <li class="why-item"><span>Discover how to use AI in your studies</span></li>
+        <li class="why-item"><span>Learn effective, modern study strategies</span></li>
+        <li class="why-item"><span>Get an accredited certificate of attendance</span></li>
+        <li class="why-item"><span>No costs - completely free</span></li>
+        <li class="why-item"><span>Connect with other learners interested in growth</span></li>
+        <li class="why-item"><span>A chance to join the full Riyad program</span></li>
+      </ul>
+    </section>
+
+    <!-- Full Program -->
+    <section class="program-section">
+      <h3>The Full Riyad Program</h3>
+      <p class="program-description">
+        Your smart journey to academic excellence and creativity using AI
+      </p>
+      
+      <div class="program-stats">
+        <div class="stat">
+          <div class="stat-number">40</div>
+          <div class="stat-label">Training hours</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">20</div>
+          <div class="stat-label">Interactive sessions</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">10</div>
+          <div class="stat-label">Main modules</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Smart tools</div>
+        </div>
+      </div>
+
+      <div class="program-highlights">
+        <h4>Program modules:</h4>
+        <div class="highlights-grid">
+          <div>📚 AI Fundamentals</div>
+          <div>📅 Smart Study Planning</div>
+          <div>🎯 Summarizing and Deep Understanding</div>
+          <div>🎨 Interactive Projects and Presentations</div>
+          <div>🖼️ Visual Content Creation</div>
+          <div>✍️ Language and Smart Expression</div>
+          <div>📖 Developing Reading Skills</div>
+          <div>🔢 Understanding Mathematics Intelligently</div>
+          <div>🔒 Safe Digital Learning</div>
+          <div>✨ Creativity and Scenarios</div>
+        </div>
+      </div>
+
+      <a href="pages/riyad-students.html" class="program-btn">Discover the Full Riyad Program</a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <img src="../images/logo.png" alt="Intelligent Career Academy logo">
+    
+    <a href="/" class="footer-link">🌐 intelligentcareeracademy.org</a>
+    
+    <p class="footer-text">
+      Intelligent Career Academy - Developing academic and professional skills
+    </p>
+    
+    <p class="footer-copyright">
+      © 2026 Intelligent Career Academy. All rights reserved.
+    </p>
+  </footer>
+</body>
+</html>

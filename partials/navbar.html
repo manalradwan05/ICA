@@ -30,11 +30,20 @@
     <li><a href="pages/about.html"         data-page="about">من نحن</a></li>
   </ul>
 
-  <a class="nav-cta" href="pages/consultation.html" data-page="consultation">طلب استشارة</a>
+  <div class="nav-actions">
+    <a class="nav-cta" href="pages/consultation.html" data-page="consultation">طلب استشارة</a>
 
-  <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+    <!-- lang-switch -->
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a data-lang="ar" lang="ar" hreflang="ar" href="#" aria-label="العربية" aria-current="true">AR</a>
+      <a data-lang="en" lang="en" hreflang="en" href="#" aria-label="English">EN</a>
+    </div>
+    <!-- /lang-switch -->
+
+    <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
 <!-- Mobile menu overlay -->
