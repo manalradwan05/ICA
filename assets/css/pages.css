@@ -55,8 +55,8 @@
   font-weight: 900;
   color: rgba(201, 168, 76, 0.05);
   letter-spacing: -10px;
-  top: 50%; right: -40px;
-  transform: translateY(-50%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
   user-select: none;
   pointer-events: none;
   line-height: 1;
@@ -947,4 +947,24 @@
   .consultation-form-row { grid-template-columns: 1fr; }
   .program-card-arabic-name { font-size: 28px; }
   .home-hero { min-height: 90vh; padding: 100px 20px 60px; }
+}
+
+/* long e-mail addresses must wrap inside the card on small phones */
+.consultation-info a { overflow-wrap: anywhere; }
+
+html[lang="ar"] .home-hero h1 { line-height: 1.35; }
+
+/* Course pages: draw the headline accent underline on every wrapped line */
+html .lp-hero h1 .accent {
+  display: inline;
+  background: linear-gradient(transparent 72%, rgba(201,168,76,0.22) 72%, rgba(201,168,76,0.22) 86%, transparent 86%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html .lp-hero h1 .accent::after { display: none; }
+
+/* Phones: give the contact card room so the email breaks only after the @ */
+@media (max-width: 480px) {
+  .consultation-info { padding: var(--space-xl) 20px; }
+  .consultation-info a { font-size: 13px; }
 }

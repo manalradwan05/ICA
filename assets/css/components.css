@@ -548,7 +548,7 @@
 @media (max-width: 480px) {
   .navbar { --nav-padding: 14px; }
   .nav-brand { gap: 8px; min-width: 0; }
-  .nav-logo-img { width: 54px; height: 36px; object-fit: contain; }
+  .nav-logo-img { width: 54px; height: 22px; object-fit: contain; }
   .nav-brand-name { font-size: 13px; line-height: 1.35; }
   .nav-actions { gap: 6px; }
   .lang-switch a { padding: 7px 7px; font-size: 11px; }

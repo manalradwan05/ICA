@@ -509,3 +509,7 @@
   .wk-grid { grid-template-columns: 1fr; }
   .conf-meta { gap: var(--space-sm); }
 }
+
+@media (min-width: 641px) {
+  .audience-cols.audience-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -27,7 +27,6 @@ body { direction: ltr; }
 .reveal-left  { transform: translateX(-32px); }
 
 /* ── pages.css ──────────────────────────────────────────────────────── */
-.home-hero-bg-text { right: auto; left: -40px; }
 .news-btn { padding: 14px 22px 14px 28px; }
 .value-card::before { transform-origin: left; }
 .testimonial-card::before { left: auto; right: 24px; }

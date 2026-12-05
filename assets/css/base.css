@@ -168,3 +168,10 @@ section { padding: var(--space-section) var(--nav-padding); position: relative; 
     scroll-behavior: auto !important;
   }
 }
+
+/* gradient-filled words: extend the painted area so letter tails are not cut off */
+.text-gradient {
+  padding-bottom: 0.22em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

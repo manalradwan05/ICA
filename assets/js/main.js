@@ -18,6 +18,9 @@
      The project root is wherever index.html lives (one level above /pages/).
      ─────────────────────────────────────────────────────────────────── */
   function basePath() {
+    // The 404 pages are served at any address, so they state their base.
+    const fixed = document.documentElement.getAttribute('data-base');
+    if (fixed) return fixed;
     const path = window.location.pathname;
     // Inside /pages/ - go up one level.
     if (/\/pages\//.test(path)) return '../';
@@ -124,7 +127,7 @@
       target.innerHTML = `
         <nav class="navbar" aria-label="${text.menu}">
           <a class="nav-brand" href="${bp}index.html" data-page="home">
-            <img class="nav-logo-img" src="${bp}${isEnglish ? '../' : ''}assets/img/logo-nav@1x.png" alt="ICA" width="72" height="48" decoding="async">
+            <img class="nav-logo-img" src="${bp}${isEnglish ? '../' : ''}assets/img/logo-mark-nav@1x.png" alt="ICA" width="72" height="29" decoding="async">
             <span class="nav-brand-text">
               <span class="nav-brand-name">${text.brand}</span>
               ${sub}

@@ -121,3 +121,8 @@
 .float-1 { animation: float 6s ease-in-out infinite; }
 .float-2 { animation: float 7.5s ease-in-out infinite; animation-delay: -2s; }
 .float-3 { animation: float 9s ease-in-out infinite; animation-delay: -4s; }
+
+/* Small screens: the orbiting ring dots pass across the hero text */
+@media (max-width: 980px) {
+  .shape-ring::before { display: none; }
+}
