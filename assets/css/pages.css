@@ -1004,6 +1004,13 @@ html .lp-hero h1 .accent::after { display: none; }
   font-size: var(--fs-md, 1rem);
   margin-top: var(--space-md);
 }
+.sponsor-link { display: block; color: inherit; border-radius: var(--radius-sm); }
+.sponsor-card:has(.sponsor-link) { transition: all var(--duration-slow) var(--ease); }
+.sponsor-card:has(.sponsor-link):hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold-mid);
+}
 @media (max-width: 760px) {
   .sponsors-grid { grid-template-columns: minmax(0, 1fr); max-width: 360px; }
 }
